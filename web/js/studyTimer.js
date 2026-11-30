@@ -18,10 +18,15 @@ const studyTimer = {
 
         if (!studyTimerData.hasOwnProperty(this.iTodayAbs)) {
             // No entry for today yet. Add it.
-//            studyTimerData[this.iTodayAbs] = {
-//                sDate: this.sTodayYMD,
-//                iDuration: 0
-//            }
+            /*
+            Check yesterday was done...
+            works, but decided to allow empby days.
+            if (!studyTimerData.hasOwnProperty(this.iTodayAbs - 1)) {
+                let sDtYesterday = new Date();
+                sDtYesterday.setDate(sDtYesterday.getDate() - 1);
+                this.createNewStudyTimerDataForToday((this.iTodayAbs - 1), this.formatDate(sDtYesterday));
+            }
+            */
             this.createNewStudyTimerDataForToday(this.iTodayAbs, this.sTodayYMD);
         }
         this.resetColdTimer();
@@ -65,6 +70,8 @@ const studyTimer = {
 
     heatOrFreezeUI(isHeat = true) {
         if (isHeat) {
+            this.iTodayAbs = this.getAbsDay();
+            this.sTodayYMD = this.formatDate();
             document.getElementById('studyTimerElapsedDisplay').classList.add("active");
         } else {
             document.getElementById('studyTimerElapsedDisplay').classList.remove("active");

@@ -16,7 +16,7 @@ const vocab = {
     dict: null,
     list: null, // Sorted array. Gets resorted a lot.
     sLastSortField: "UNSET",
-    ixVis: -1,
+    ixFocus: -1,
     iLangShown: EN,
     iLangGuess: FA,
     iColHiddenForGuess: 2,
@@ -63,9 +63,9 @@ const vocab = {
             studyTimer.bump();
             /*
             console.log("vocab.testState.showHideAnswer(" + (this.phase === "ask" ? "true" : "false") + ")");
-            console.log("vocab.ixVis = " + vocab.ixVis + ")");
+            console.log("vocab.ixFocus = " + vocab.ixFocus + ")");
             */
-            let uiTrTd = vocab.uiVocab.querySelector("#tr" + vocab.ixVis + " td:nth-child(3)");
+            let uiTrTd = vocab.uiVocab.querySelector("#tr" + vocab.ixFocus + " td:nth-child(3)");
             if (uiTrTd) {
                 uiTrTd.style.opacity = this.phase === "ask" ? "0.0" : "1.0";
             }
@@ -438,6 +438,7 @@ const vocab = {
         const sSortField = this.sLastSortField;
         this.sLastSortField = "fakeToForceSort";
         this.sortAndRenderTable(sSortField);
+        this.ixFocus = -1; // Blur current.
     },
     doRowClick: function(oRow) {
         studyTimer.bump();
@@ -447,7 +448,7 @@ const vocab = {
         let sOpacity = "1.0";
         let sOpacityAfterCurrent = (this.userSettings.testMode === "test") ? "0.0" : "1.0";
         let ixRowClicked = parseInt(oRow.id.split("tr")[1]);
-        this.ixVis = ixRowClicked;
+        this.ixFocus = ixRowClicked;
         for (let ixTr = 0; ixTr < atr.length; ixTr++) {
             let atd = atr[ixTr].querySelectorAll("td");
             atd[this.iColHiddenForGuess].style.opacity = sOpacity;
@@ -470,9 +471,9 @@ const vocab = {
     },
     next: function(iDist) {
         //console.log("vocab.next(iDist:" + iDist + ")");
-        this.ixVis += iDist;
-        if ((this.ixVis < 0) || (this.ixVis === vocab.list.length) || iGetNextTrAttempts >= iGetNextTrAttemptsMax) {
-            this.ixVis = 0;
+        this.ixFocus += iDist;
+        if ((this.ixFocus < 0) || (this.ixFocus === vocab.list.length) || iGetNextTrAttempts >= iGetNextTrAttemptsMax) {
+            this.ixFocus = 0;
             iGetNextTrAttempts = 0;
             if (vocab.userSettings.testMode === "test") {
                 this.testState.phase = "tell";
@@ -480,9 +481,9 @@ const vocab = {
             }
             return;
         }
-        let trNext = document.querySelector("#tr" + this.ixVis);
+        let trNext = document.querySelector("#tr" + this.ixFocus);
         if (trNext === null) {
-            //DO NOT DELETE: console.log("could not find #tr" + this.ixVis + " attempt " + iGetNextTrAttempts);
+            //DO NOT DELETE: console.log("could not find #tr" + this.ixFocus + " attempt " + iGetNextTrAttempts);
             iGetNextTrAttempts++;
             vocab.next(iDist);
         } else {
@@ -524,7 +525,7 @@ const vocab = {
         if (iSakht === 0) {
             return;
         }
-        let trCurrent = document.querySelector("#tr" + this.ixVis);
+        let trCurrent = document.querySelector("#tr" + this.ixFocus);
         if (trCurrent === null) {
             console.log("no current tr");
             return;
@@ -553,7 +554,7 @@ const vocab = {
         this.next(0); // Just triggers refresh. No navigation because val is 0.
         console.log("setTestMode -> " + sValueNew);
         if (sValueNew === "test") {
-            this.ixVis = 0;
+            this.ixFocus = 0;
             this.testState.phase = "tell";
             this.testState.next();
             topPeepMessage.show();
@@ -824,7 +825,7 @@ window.addEventListener('keyup', (event) => {
         event.preventDefault();
         vocab.next(iDist);
     } else if (event.key === "Escape") {
-        vocab.ixVis = -1;
+        vocab.ixFocus = -1;
         vocab.doRowClick({id:"tr0000"});
     } else if (event.key === " ") {
         event.preventDefault();

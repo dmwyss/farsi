@@ -68,7 +68,7 @@ const microMenuManager = {
         let sContextTextQS = this.stripForQueryString(sContextText);
         // This makes error message appear: udm=50&
         if (id === "researchLiteral") {
-            let sUrl = "https://www.google.com/search?q=farsi+(persian)+literal+translation+of+" + sContextTextQS + "";
+            let sUrl = "https://www.google.com/search?q=farsi+(persian)+literal+translation+of+%22" + sContextTextQS + "%22";
             window.open(sUrl, '_berim', 'noopener,noreferrer');
         } else if (id === "researchInformal") {
             let sUrl = "https://www.google.com/search?q=is+this+grammatically+correct+natural+sounding+informal+farsi+%22" + sContextTextQS + "%22";
