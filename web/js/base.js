@@ -302,12 +302,15 @@ const vocab = {
     },
     */
     starsAndMarkupToHtml: function(sRaw) {
+        /*
         sRaw = charTamer.toNaughty(sRaw.trim());
         let as = sRaw.split("*");
         if (as.length < 3) {
             return sRaw;
         }
         return as[0] + "<span class=\"vocabKeyword\">" + as[1] + "</span>" + as[2] + "";
+        */
+        return charTamer.toNaughty(sRaw.trim());
     },
     /*
     toMot: function(sMotRaw="") {
@@ -366,8 +369,8 @@ const vocab = {
             }
             sOut += "<tr onclick='vocab.doRowClick(this);' id='tr" + ix + "' data-key='" + oWord.meta.iForeignKey + "'>" // " + ix + "
                 + "<td class=\"context colNarrow\">" + iShownRows++ + "</td>"
-                + "<td class=\"context\">" + oWord.meta.sHtmlE + "</td>"
-                + "<td class=\"context\">" + oWord.meta.sHtmlP + "</td>"
+                + "<td class=\"context\" contenteditable=\'false\' ondblclick=\"tdEditor.edit(this);\" role=\"sE\">" + oWord.meta.sHtmlE + "</td>"
+                + "<td class=\"context\" contenteditable=\'false\' ondblclick=\"tdEditor.edit(this);\" role=\"sP\">" + oWord.meta.sHtmlP + "</td>"
                 + "<td class=\"context colNarrow microMenu\">" + sakhtBase.getResearchLink(oWord) + "</td>"
                 + "<td class=\"context colNarrow\">" + sakhtBase.getStarHtml(oWord.meta.iForeignKey, oSakht) + "</td>"
                 + "<td class=\"context\">" + sakhtBase.getIcon(oSakht) + "</td>"
@@ -783,12 +786,22 @@ const charTamer = {
         ["\"",  "^"],
         ["\'",  "~"],
     ],
+    dataNiceOnly: [
+        /* naughty, nice */
+        ["â",  "aa"],
+        ["ā",  "aa"],
+    ],
     toNice: function(sIn, isNice=true) {
         for (const [findText, replaceText] of this.data) {
             if (isNice) {
                 sIn = sIn.replaceAll(findText, replaceText);
             } else {
                 sIn = sIn.replaceAll(replaceText, findText);
+            }
+        }
+        if (isNice) {
+            for (const [findText, replaceText] of this.dataNiceOnly) {
+                sIn = sIn.replaceAll(findText, replaceText);
             }
         }
         return sIn;
@@ -810,6 +823,12 @@ window.addEventListener('scroll', (event) => {
 });
 */
 window.addEventListener('keydown', (event) => {
+    if (tdEditor.isEditMode) {
+        if ((event.key === "Enter") || (event.key === "Escape")) {
+            event.preventDefault();
+        }
+        return;
+    }
     if (keyToDistance(event.key) != 0) {
         event.preventDefault();
     } else if (event.key === " ") {
@@ -817,6 +836,13 @@ window.addEventListener('keydown', (event) => {
     }
 });
 window.addEventListener('keyup', (event) => {
+    if (tdEditor.isEditMode) {
+        if ((event.key === "Enter") || (event.key === "Escape")) {
+            event.preventDefault();
+            document.activeElement.blur(); // Forces save if changes.
+        }
+        return;
+    }
     let iDist = keyToDistance(event.key);
     let iSakhtiChange = keyToSakhti(event.key);
     iSakhtiChange *= event.altKey ? 10 : 1;
@@ -930,6 +956,42 @@ const bulkImport = {
     },
     saveCallbackMethod: function(){}
 }
+const tdEditor = {
+    isEditMode: false,
+    edit: function(tdSrc) {
+        tdSrc.setAttribute("contenteditable", true);
+        let trParent = tdSrc.closest("tr");
+        tdSrc.setAttribute("onblur", "tdEditor.releaseTd(this)");
+        tdSrc.focus();
+        tdSrc.style.opacity = "1.0";
+        this.isEditMode = true;
+    },
+    releaseTd: function(elTd) {
+        // Turn off UI.
+        elTd.setAttribute("contenteditable", false);
+        elTd.removeAttribute("onblur");
+        this.isEditMode = false;
+        // Get parent and find the row in the data.
+        let trParent = elTd.closest("tr");
+        let sId = trParent.getAttribute("data-key");
+        let oDatum = vocab.dict[sId];
+        // Make the value nice:
+        let sIs = charTamer.toNice(elTd.innerText.trim());
+        elTd.innerText = sIs;
+        let sFieldNameChanged = elTd.getAttribute("role");
+        let sWas = oDatum[sFieldNameChanged];
+        //console.log(JSON.stringify(oDatum, null, 2));
+        if (sWas != sIs) {
+            oDatum[sFieldNameChanged] = sIs;
+            console.log("changed " + sFieldNameChanged + "\nwas: |" + sWas + "|\n-is: |" + sIs + "|");
+            //console.log(JSON.stringify(oDatum, null, 2));
+            vocab.save();
+        } else {
+            console.log("no change to " + sFieldNameChanged + ":\nwas: |" + sWas + "|\n-is: |" + sIs + "|");
+        }
+    }
+}
+
 const topPeepMessage = {
     ui: null,
     init: function() {

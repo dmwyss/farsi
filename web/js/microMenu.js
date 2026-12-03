@@ -2,7 +2,7 @@ const oMicroMenuData = [
     { id: "researchLiteral", sLabel: "Literal Translation" },
     { id: "researchInformal", sLabel: "Check Formality" },
     { id: "flag", sLabel: "Toggle Flag" },
-    { id: "info", sLabel: "Info..." }
+    { id: "edit", sLabel: "Edit..." }
 ];
 
 const microMenuManager = {
@@ -64,7 +64,8 @@ const microMenuManager = {
 
     clickOption(id, sLabel) {
         console.log(`Clicked option -> ID: ${id}, Label: ${sLabel}, for object: ${microMenuManager.sTrFocusDataKey}`);
-        let sContextText = vocab.dict[microMenuManager.sTrFocusDataKey].sP;
+        let elContext = vocab.dict[microMenuManager.sTrFocusDataKey];
+        let sContextText = elContext.sP;
         let sContextTextQS = this.stripForQueryString(sContextText);
         // This makes error message appear: udm=50&
         if (id === "researchLiteral") {
@@ -77,8 +78,9 @@ const microMenuManager = {
             console.log("flag: " + microMenuManager.sTrFocusDataKey);
             let uiStar = document.querySelector("[data-key=\"" + microMenuManager.sTrFocusDataKey + "\"] div[role=\"star\"]");
             sakhtBase.toggleFlag(microMenuManager.sTrFocusDataKey, uiStar);
-        } else if (id === "info") {
-            alert("Vocab Entry\n\nID: " + microMenuManager.sTrFocusDataKey)
+        } else if (id === "edit") {
+            //alert("Vocab Entry\n\nID: " + microMenuManager.sTrFocusDataKey)
+            tableEditor.editRow(elContext.meta.iForeignKey);
         }
     },
     stripForQueryString: function(sIn) {
