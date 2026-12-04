@@ -3,6 +3,7 @@ const studyTimer = {
     studySec: 0,
     startTime: 0,
     idleTimeoutId: null,
+    idleWarningId: null,
     saveDebounceTimer: null,
     iTodayAbs: 0,
     sTodayYMD: "",
@@ -164,9 +165,19 @@ const studyTimer = {
 
     resetColdTimer() {
         clearTimeout(this.idleTimeoutId);
+        clearTimeout(this.idleWarningId);
         this.idleTimeoutId = setTimeout(() => {
             console.log("make the GUI cold");
             this.heatOrFreezeUI(false);
         }, this.iIdleLimitMilli + 1000);
+        this.idleWarningId = setTimeout(() => {
+            console.log("warn of impending cold");
+            soundManager.play();
+            //studyTimer.idleWarningId)
+        }, this.iIdleLimitMilli - 9000);
+    },
+
+    getTimeLeft: function() {
+        return Math.max(0, ((this.iIdleLimitMilli - (Date.now() - this.startTime)) / 1000));
     }
 };

@@ -72,7 +72,7 @@ const vocab = {
             return this;
         },
         reset: function() {
-            console.log("vocab.testState.reset()");
+            //console.log("vocab.testState.reset()");
             return this;
         }
     },
@@ -407,6 +407,7 @@ const vocab = {
             sOnClick: "vocab.setTestMode(this);"
         };
         let sButtons = ""
+            + this.getModalVerbToBeHtml()
             + this.getStudyTimerDisplayHtml()
             // + timeBar.getHtml() nothing wrong with this, but was not being used.
             + "<div id=\"menuContainer\" class=\"optionBarRow\"></div>"
@@ -424,6 +425,12 @@ const vocab = {
         sOut += "<polyline points=\"21 3 21 9 15 9\" />";
         sOut += "</svg>";
         sOut += "</div>";
+        sOut += "</div>";
+        return sOut;
+    },
+    getModalVerbToBeHtml: function () {
+        let sOut = "<div id=\"btnVerbTableToBeInformal\" class=\"buttonRibbonElement\" onclick=\"modalVerb.show();\">";
+        sOut += "ToBe";
         sOut += "</div>";
         return sOut;
     },
@@ -914,6 +921,29 @@ const utilCustomGuiElements = {
         uiSrc.classList.add('active');
     }
 }
+const soundManager = {
+    /* sound: (new Audio('sound/deeDooX3.mp3')), */
+    sound: (new Audio('sound/deeDooX1.mov')),
+    play: function() {
+        this.sound.play();
+    }
+}
+const modalVerb = {
+    ui: null,
+    show: function(isShow=true) {
+        if (this.ui === null) {
+            this.ui = document.querySelector("#modalPosition");
+        }
+        if (!isShow) {
+            this.ui.classList.remove("float");
+        } else {
+            this.ui.classList.add("float");
+        }
+    },
+    hide: function() {
+        this.show(false);
+    }
+}
 const bulkImport = {
     isImportRunAndDataMigrated: false,
     init: function() {
@@ -950,7 +980,7 @@ const bulkImport = {
     },
     resetImport: function() {
         let sFileName = "data/oBulkImport.js";
-        let sBody = "let oBulkImport = `\n\n`;";
+        let sBody = "let oBulkImport = `\n\n\n`;";
         pywriter.save("farsiVocab", sFileName, sBody, this.saveCallbackMethod());
         this.isImportRunAndDataMigrated = false;
     },
