@@ -42,6 +42,7 @@ h3 {
     color: #FFF5;
     font-weight: 100;
     margin: 0px;
+    font-size: 17pt;
 }
 table {
     border-collapse: collapse;
@@ -366,6 +367,43 @@ which will need this code...
     border: 1px solid #1c2128;
 }
 */
+
+
+div#btnVerbTableToBeInformal {
+    width: auto;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+div.modalPosition {
+    visibility: hidden;
+    display: none;
+    pointer-events: none;
+    background-color: rgba(0, 0, 0, 0);
+    transition: background-color 0.5s ease allow-discrete;
+}
+div.modalPosition.float {
+    display: flex;
+    transition: background-color .5s ease allow-discrete;
+    pointer-events: auto;
+    visibility: visible;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    justify-content: center;  /* Keeps it centered horizontally */
+    align-items: flex-start;  /* Aligns the modal to the top instead of vertical center */
+    padding-top: 50px;        /* Pushes the modal 50px down from the top */
+    z-index: 1000;
+    @starting-style {
+        background-color: rgba(0, 0, 0, 0);
+    }
+}
+#verbTableToBeInformal {
+    background-color: #272D35;
+    padding: 24px;
+    border-radius: 8px;
+    width: fit-content;               /* Responsive width on smaller screens */
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+}
 
 /* Media ************************************** */
 

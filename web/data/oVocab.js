@@ -981,5 +981,6 @@ let oVocab = {"1":{"sP":"anjeer-aa khord-am o shodam seer","sE":"figs eaten and 
 "981":{"sP":"asabaan-i na-baash","sE":"angry-you not-be"},
 "982":{"sP":"aslan negaraan nabaash","sE":"absolutely worry not-be"},
 "983":{"sP":"kei","sE":"when"},
-"984":{"sP":"chejoori","sE":"how / what-kind"}
+"984":{"sP":"chejoori","sE":"how / what-kind"},
+"985":{"sP":"age emruz vaght dari","sE":"if you have time today"}
 };
