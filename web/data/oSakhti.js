@@ -169,7 +169,7 @@ let oSakhti = {
 "168":{"sakhti":-10},
 "169":{"sakhti":5},
 "170":{"sakhti":-10,"aiStar":[6]},
-"171":{"sakhti":-7},
+"171":{"sakhti":-38},
 "172":{"sakhti":-1},
 "173":{"sakhti":-2},
 "174":{"sakhti":-5},
@@ -457,7 +457,7 @@ let oSakhti = {
 "456":{"sakhti":-40},
 "457":{"sakhti":-40},
 "458":{"sakhti":-40,"aiStar":[4]},
-"459":{"sakhti":-37,"aiStar":[4,9]},
+"459":{"sakhti":-57,"aiStar":[4,9]},
 "460":{"sakhti":-10},
 "461":{"sakhti":-49},
 "462":{"sakhti":-68},
@@ -983,5 +983,7 @@ let oSakhti = {
 "982":{"sakhti":-50},
 "983":{"sakhti":-52},
 "984":{"sakhti":-53},
-"985":{"sakhti":-50}
+"985":{"sakhti":-50},
+"986":{"sakhti":-50},
+"993":{"sakhti":-100}
 };
