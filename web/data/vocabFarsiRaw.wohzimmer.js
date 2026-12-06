@@ -66,15 +66,15 @@ sar o sedaa,                             noise
 paa,                                     foot
 
 
-fardaa miyaam khoonat | tomorrow i come your house
-key miyaay injaa | when you come here
-un alaan miyaad | he/she now comes
-maa sa'at-e panj miyaaym | we hour-of five come
-shomaa ham miyaayn | you also come
-unaa fardaa miyaan | they tomorrow come
-man dirooz umadam | i yesterday came
-to dir umadi | you late came
-un baa taaksi umad | he/she with taxi came
-maa zood umadim | we early came
-shomaa tanhaa umadin | you alone came
-unaa shab umadan | they night came
+fardaa mi-yaa-m khoonat | tomorrow i come your house
+key mi-yaa-y injaa | when you come here
+un alaan mi-yaa-d | he/she now comes
+maa sa'at-e panj mi-yaa-ym | we hour-of five come
+shomaa ham mi-yaa-yn | you also come
+unaa fardaa mi-yaa-n | they tomorrow come
+man dirooz umad-am | i yesterday came
+to dir umad-i | you late came
+un baa taaksi um-ad | he/she with taxi came
+maa zood umad-im | we early came
+shomaa tanhaa umad-in | you alone came
+unaa shab umad-an | they night came
