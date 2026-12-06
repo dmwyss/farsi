@@ -25,7 +25,6 @@ body {
 td {
     padding: 4px 0 4px 7px;
     border-bottom: 1px solid #0005;
-    transition: background-color 1s;
 }
 h1 {
     font-weight: 100;
@@ -43,6 +42,7 @@ h3 {
     color: #FFF5;
     font-weight: 100;
     margin: 0px;
+    font-size: 17pt;
 }
 table {
     border-collapse: collapse;
@@ -166,18 +166,15 @@ table#vocab tr:hover {
 .off {
     opacity: 0.3;
 }
-a.tableCellLinkIcon {
-    background-color: transparent;
-    border-radius: 11px;
-    padding: 3px;
+td.microMenu:hover {
+    background-color: #1D2127;
 }
-a.tableCellLinkIcon img {
+a.tableCellLinkIcon img ,
+td.microMenu img {
     opacity: 0.3;
 }
-a.tableCellLinkIcon:hover {
-    background-color: black;
-}
-a.tableCellLinkIcon:hover img {
+a.tableCellLinkIcon:hover img ,
+td.microMenu:hover img {
     opacity: 1.0;
 }
 #buttonRibbon button {
@@ -315,6 +312,100 @@ div#studyTimerElapsedDisplay.active {
     color: #CCC;
 }
 
+
+/* microMenu ********************** */
+.microMenu {
+    cursor: pointer;
+    color: #2563eb;
+    font-weight: bold;
+    text-align: center;
+    user-select: none;
+}
+/* Floating MicroMenu Styles */
+#microMenuDropdown {
+    position: absolute;
+    display: none;
+    background: #1C2128;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 150px;
+    z-index: 1000;
+    padding: 4px 0;
+}
+.microMenuItem {
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #CCC;
+}
+.microMenuItem:hover {
+    background-color: #000;
+    color: #CCC;
+}
+/*
+.vocabKeyword {
+    color: white;
+    font-weight: 500;
+}
+*/
+td[contenteditable="true"] {
+    color: #555;
+    background-color: white;
+    box-sizing: border-box;
+    border-right: 2px solid #262d36;
+    cursor: text;
+}
+
+/*
+Don't delete.
+As soon as update from file definitely
+works, make the update from UI work,
+which will need this code...
+#txaBulkImport {
+    width: 590px;
+    background-color: #222932;
+    border: 1px solid #1c2128;
+}
+*/
+
+
+div#btnVerbTableToBeInformal {
+    width: auto;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+div.modalPosition {
+    visibility: hidden;
+    display: none;
+    pointer-events: none;
+    background-color: rgba(0, 0, 0, 0);
+    transition: background-color 0.5s ease allow-discrete;
+}
+div.modalPosition.float {
+    display: flex;
+    transition: background-color .5s ease allow-discrete;
+    pointer-events: auto;
+    visibility: visible;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    justify-content: center;  /* Keeps it centered horizontally */
+    align-items: flex-start;  /* Aligns the modal to the top instead of vertical center */
+    padding-top: 50px;        /* Pushes the modal 50px down from the top */
+    z-index: 1000;
+    @starting-style {
+        background-color: rgba(0, 0, 0, 0);
+    }
+}
+#verbTableToBeInformal {
+    background-color: #272D35;
+    padding: 24px;
+    border-radius: 8px;
+    width: fit-content;               /* Responsive width on smaller screens */
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Media ************************************** */
 
 @media print {
     body {
