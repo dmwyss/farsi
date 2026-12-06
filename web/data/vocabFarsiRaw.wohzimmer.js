@@ -66,24 +66,15 @@ sar o sedaa,                             noise
 paa,                                     foot
 
 
-
-
-
-
-https://www.google.com/search?q=always+give+me+farsi+translations+in+informal+farsi+in+lower+case+with+the+alef+character+written+as+aa&rlz=1C5OZZY_enAU1189AU1189&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCTEyMzMxajBqN6gCALACAA&sourceid=chrome&ie=UTF-8&fbs=ABfTbFUyxjQn9bne4DuflY2dNqqKupTsDwp6RXwpQFJxPysO9IZ-OcP6xq64A4yNP8lBdpYM0PhsNQS_QTugUjGGuEBBGQuHFZfvefJPVv9g1nfTk_G_a9BqrykRaAq8VikeIEE_oc6QfVVsmlmULiqKvj2vBgRVlQYoUlI50uq4qpLqY9d23hnNXmiEmKGWGgSm2jik7ERBzISNEqg58Ha_-e194Ml3Vg&aep=10&ntc=1&sxsrf=APpeQnvDCAW-cq6HA6utz8SOFBbR5gxhtQ%3A1786789186359&mstk=AUtExfD2-5tEWvjCSBinAG71GlbxfgfwxAxW7l70408DryZHnMzmo8vXJpu_zJMReTBQWAMAJZG7s2MzAXRszFDQRXbhxNvHKc6j6RphlsTQTXVGGgPS_5q4Ookueh1zt367pIsBil-HxJ_7---dEjqSPHUeSxSY9Q78aQnCtdCdoJLIOwc2aJ9w-2jSIKpjkOde5TJsANMDkD6iE51eDXytzBPJuLy6XevyRlDvV8ZWytRZ_3kfzkrdaRycMenIGoYlpRUEH3THR2hFEw&aioh=3&csuir=1&atvm=2&mtid=rkGAaojKGMnQwcsP9afWiQs&udm=50
-
-always+give+me+farsi+translations+in+informal+farsi+in+lower+case+with+the+alef+character+written+as+aa
-
-always give me farsi translations in informal farsi in lower case with the alef character written as aa
-
-
-translate words from farsi for me. Correct the spelling of the farsi word and write it in finglish., then the english translation each time you translate a word, give me all the previous words listed alphabetically above
-
-aali mishe | it will be awesome
-ajeeb | it is strange - odd
-bishtar | more
-haridam | I bought
-inham | this too
-moft | it is free - cheap
-rayegan | it was free
-ziad bood | it was too much
+fardaa miyaam khoonat | tomorrow i come your house
+key miyaay injaa | when you come here
+un alaan miyaad | he/she now comes
+maa sa'at-e panj miyaaym | we hour-of five come
+shomaa ham miyaayn | you also come
+unaa fardaa miyaan | they tomorrow come
+man dirooz umadam | i yesterday came
+to dir umadi | you late came
+un baa taaksi umad | he/she with taxi came
+maa zood umadim | we early came
+shomaa tanhaa umadin | you alone came
+unaa shab umadan | they night came
