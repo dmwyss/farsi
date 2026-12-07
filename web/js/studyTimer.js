@@ -7,7 +7,7 @@ const studyTimer = {
     saveDebounceTimer: null,
     iTodayAbs: 0,
     sTodayYMD: "",
-    iIdleLimitMilli: (60 * 1000),
+    iIdleLimitMilli: (120 * 1000),
     iOneDayMilli: 86400000,
     dtZero: new Date("2026-01-01T00:00:00Z"),
 

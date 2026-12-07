@@ -2,7 +2,7 @@ const oMicroMenuData = [
     { id: "researchLiteral", sLabel: "Literal Translation" },
     { id: "researchInformal", sLabel: "Check Formality" },
     { id: "flag", sLabel: "Toggle Flag" },
-    { id: "edit", sLabel: "Edit..." }
+    { id: "delete", sLabel: "Delete" }
 ];
 
 const microMenuManager = {
@@ -78,9 +78,8 @@ const microMenuManager = {
             console.log("flag: " + microMenuManager.sTrFocusDataKey);
             let uiStar = document.querySelector("[data-key=\"" + microMenuManager.sTrFocusDataKey + "\"] div[role=\"star\"]");
             sakhtBase.toggleFlag(microMenuManager.sTrFocusDataKey, uiStar);
-        } else if (id === "edit") {
-            //alert("Vocab Entry\n\nID: " + microMenuManager.sTrFocusDataKey)
-            tableEditor.editRow(elContext.meta.iForeignKey);
+        } else if (id === "delete") {
+            tdEditor.deleteTr(elContext.meta.iForeignKey);
         }
     },
     stripForQueryString: function(sIn) {
