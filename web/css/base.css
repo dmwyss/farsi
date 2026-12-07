@@ -11,6 +11,10 @@
     font-size: 13pt;
     outline: none;
 }
+body {
+    background-color: #252d36;
+    padding-left: 20px;
+}
 a {
     text-decoration: none;
 }
@@ -18,9 +22,9 @@ b {
     color: var(--text-bright);
     font-weight: 500;
 }
-body {
-    background-color: #252d36;
-    padding-left: 20px;
+em {
+    color: #0a95b1;
+    XXXfont-weight: 900;
 }
 td {
     padding: 4px 0 4px 7px;
@@ -370,6 +374,11 @@ which will need this code...
 
 
 div#btnVerbTableToBeInformal {
+    width: auto;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+div#addNewWrapper {
     width: auto;
     padding-left: 12px;
     padding-right: 12px;

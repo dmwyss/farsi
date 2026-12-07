@@ -331,14 +331,15 @@ const vocab = {
     vocabToHtml: function() {
         let sOut = "<table id=\"vocab\">";
         let sStarIcon = (this.filter === null) ? "&star;" : "&starf;";
-        sOut += "<tr>"
+        sOut += "<thead><tr>"
             + "<td id=\"sSortForeignKey\" class=\"colSorter colNarrow\" onclick=\"vocab.sortAndRenderTable(this);\">#</td>"
             + "<td id=\"sSortE\" class=\"colSorter\" onclick=\"vocab.sortAndRenderTable(this);\">engelisi</td>"
             + "<td id=\"sSortP\" class=\"colSorter\" onclick=\"vocab.sortAndRenderTable(this);\">farsi</td>"
             + "<td id=\"sSortResearch\" class=\"colSorter colNarrow\">&nbsp;</td>"
             + "<td id=\"sSortStar\" class=\"colSorter colNarrow\" onclick=\"vocab.toggleStarFilter(this);\">" + sStarIcon + "</td>"
             + "<td id=\"sSortSakhti\" class=\"colSorter\" onclick=\"vocab.sortAndRenderTable(this);\">sakhti</td>"
-            + "</tr>";
+            + "</tr></thead>";
+        sOut += "<tbody>";
         let iShownRows = 1;
         //let sOutWidth = "";
         let sWidestE = "";
@@ -367,7 +368,8 @@ const vocab = {
                     continue;
                 }
             }
-            sOut += "<tr onclick='vocab.doRowClick(this);' id='tr" + ix + "' data-key='" + oWord.meta.iForeignKey + "'>" // " + ix + "
+//debugger;
+            sOut += "<tr onclick='vocab.doRowClick(this);' id='tr" + (ix + 1) + "' data-key='" + oWord.meta.iForeignKey + "'>" // " + ix + "
                 + "<td class=\"context colNarrow\">" + iShownRows++ + "</td>"
                 + "<td class=\"context\" contenteditable=\'false\' ondblclick=\"tdEditor.edit(this);\" role=\"sE\">" + oWord.meta.sHtmlE + "</td>"
                 + "<td class=\"context\" contenteditable=\'false\' ondblclick=\"tdEditor.edit(this);\" role=\"sP\">" + oWord.meta.sHtmlP + "</td>"
@@ -379,7 +381,7 @@ const vocab = {
         sOut += "<tr class='silent'><td class=\"context colNarrow\">&nbsp;</td><td>"
             + sWidestE + "</td><td>"
             + sWidestP + "</td><td class=\"context colNarrow\">&nbsp;</td><td class=\"context colNarrow\">&nbsp;</td><td class=\"context colNarrow\">&nbsp;</td></tr>";
-        sOut += "</table>";
+        sOut += "</tbody></table>";
         return sOut;
     },
     sortAndRenderTable: function (uiSrcOrStringId) {
@@ -407,6 +409,7 @@ const vocab = {
             sOnClick: "vocab.setTestMode(this);"
         };
         let sButtons = ""
+            + this.getAddNewHtml()
             + this.getModalVerbToBeHtml()
             + this.getStudyTimerDisplayHtml()
             // + timeBar.getHtml() nothing wrong with this, but was not being used.
@@ -425,6 +428,14 @@ const vocab = {
         sOut += "<polyline points=\"21 3 21 9 15 9\" />";
         sOut += "</svg>";
         sOut += "</div>";
+        sOut += "</div>";
+        return sOut;
+    },
+    getAddNewHtml: function () {
+        let sOut = "<div id=\"addNewWrapper\" class=\"buttonRibbonElement\" onclick=\"tdEditor.addNew();\">";
+        sOut += "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1,8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-label=\"Refresh\">";
+        sOut += "<polyline points=\"2 12 22 12 12 12 12 2 12 22\" />";
+        sOut += "</svg>";
         sOut += "</div>";
         return sOut;
     },
@@ -843,10 +854,15 @@ window.addEventListener('keydown', (event) => {
     }
 });
 window.addEventListener('keyup', (event) => {
+    let isKeyEnter = (event.key === "Enter");
+    let isKeyEscape = (event.key === "Escape");
     if (tdEditor.isEditMode) {
-        if ((event.key === "Enter") || (event.key === "Escape")) {
+        if (isKeyEnter || isKeyEscape) {
             event.preventDefault();
             document.activeElement.blur(); // Forces save if changes.
+            if (isKeyEscape) {
+                tdEditor.isUserJustPressedCancel = true;
+            }
         }
         return;
     }
@@ -857,13 +873,13 @@ window.addEventListener('keyup', (event) => {
     if (iDist !== 0) {
         event.preventDefault();
         vocab.next(iDist);
-    } else if (event.key === "Escape") {
+    } else if (isKeyEscape) {
         vocab.ixFocus = -1;
         vocab.doRowClick({id:"tr0000"});
     } else if (event.key === " ") {
         event.preventDefault();
         sakhtBase.doStarClickFromKeyEvent();
-    } else if (event.key === "Enter") {
+    } else if (isKeyEnter) {
         event.preventDefault();
         if (vocab.userSettings.testMode === "test") {
             vocab.testState.next(event.altKey);
@@ -964,6 +980,9 @@ const bulkImport = {
                 sLine = sLine.replaceAll(/[ ]{3,}/g, "|");
                 asLine = sLine.split("|");
             }
+            if (asLine.length < 2) {
+                asLine.push("no translation");
+            }
             asLine[0] = asLine[0].trim().toLowerCase();
             asLine[1] = asLine[1].trim().toLowerCase().replace(/\bi\b/g, 'I');
             let oNew = {
@@ -988,37 +1007,147 @@ const bulkImport = {
 }
 const tdEditor = {
     isEditMode: false,
+    isUserJustPressedCancel: false,
     edit: function(tdSrc) {
+        studyTimer.bump();
         tdSrc.setAttribute("contenteditable", true);
         let trParent = tdSrc.closest("tr");
         tdSrc.setAttribute("onblur", "tdEditor.releaseTd(this)");
         tdSrc.focus();
         tdSrc.style.opacity = "1.0";
-        this.isEditMode = true;
+        this.isEditMode = true; // Sets logic to get ready for a save.
+        this.isUserJustPressedCancel = false; // Lets user escape from saving.
+    },
+    deleteTr: function(sForeignKey) {
+        // No need to test for this.isUserJustPressedCancel because confirm used.
+        if (!confirm("Permanently delete this row?")) {
+            return;
+        }
+        let td = document.querySelector("tr[data-key=\'" + sForeignKey + "\']");
+        td.remove();
+        delete vocab.dict[sForeignKey];
+        this.doAfterDataChange();
     },
     releaseTd: function(elTd) {
+        studyTimer.bump();
+        let trParent = elTd.closest("tr");
+        if (trParent.id === "tr0") {
+            // tr0 is used to create new rows.
+            // Branch off to that logic. Return.
+            setTimeout(function() {
+                // Important timeout allows switching
+                // between editable fields.
+                tdEditor.releaseNewTr(trParent);
+            }, 100);
+            return;
+        }
         // Turn off UI.
         elTd.setAttribute("contenteditable", false);
         elTd.removeAttribute("onblur");
         this.isEditMode = false;
         // Get parent and find the row in the data.
-        let trParent = elTd.closest("tr");
         let sId = trParent.getAttribute("data-key");
         let oDatum = vocab.dict[sId];
-        // Make the value nice:
-        let sIs = charTamer.toNice(elTd.innerText.trim());
-        elTd.innerText = sIs;
         let sFieldNameChanged = elTd.getAttribute("role");
         let sWas = oDatum[sFieldNameChanged];
-        //console.log(JSON.stringify(oDatum, null, 2));
-        if (sWas != sIs) {
-            oDatum[sFieldNameChanged] = sIs;
-            console.log("changed " + sFieldNameChanged + "\nwas: |" + sWas + "|\n-is: |" + sIs + "|");
-            //console.log(JSON.stringify(oDatum, null, 2));
-            vocab.save();
+        if (this.isUserJustPressedCancel) {
+            // Reset the field to what it was.
+            elTd.innerText = sWas;
         } else {
-            console.log("no change to " + sFieldNameChanged + ":\nwas: |" + sWas + "|\n-is: |" + sIs + "|");
+            // Make the value nice:
+            let sIs = charTamer.toNice(elTd.innerText.trim());
+            elTd.innerText = sIs;
+            //console.log(JSON.stringify(oDatum, null, 2));
+            if (sWas != sIs) {
+                oDatum[sFieldNameChanged] = sIs;
+                if ((oDatum.sE + oDatum.sP).trim() === "") {
+                    console.log("values blank. Delete");
+                    this.deleteTr(sId);
+                } else {
+                    console.log("changed " + sFieldNameChanged + "\nwas: |" + sWas + "|\n-is: |" + sIs + "|");
+                    //console.log(JSON.stringify(oDatum, null, 2));
+                    vocab.save();
+                }
+            } else {
+                console.log("no change to " + sFieldNameChanged + ":\nwas: |" + sWas + "|\n-is: |" + sIs + "|");
+//                if ((sTdE + sTdE).trim() === "") {
+//                    console.log("values blank. Delete");
+//                    this.deleteTr(sId);
+//                }
+            }
         }
+        this.cleanup();
+    },
+    releaseNewTr: function(trParent) {
+        // This is called when adding a new row.
+        // Rows are added atomically with {id, sE, sP}.
+        // If the row is not wanted, the row is simply removed. The data
+        // has not been touched at this point.
+debugger;
+        if (this.isUserJustPressedCancel) {
+            alert("not saved.");
+            trParent.remove();
+            return;
+        }
+        const uiFocus = document.activeElement;
+console.log(uiFocus.id + " ------------");
+        if (uiFocus.parentElement.id === "tr0") {
+            // Still editing.
+            return;
+        }
+        let sTdE = trParent.querySelector("td[role=\'sE\']").innerText;
+        let sTdP = trParent.querySelector("td[role=\'sP\']").innerText;
+        if ((sTdE + sTdE).trim() === "") {
+console.log(uiFocus.id + " ------------ this.isUserJustPressedCancel::" + this.isUserJustPressedCancel);
+            trParent.remove();
+            return;
+        }
+        let vKeyNew = "" + (vocab.iMaxIdFound + 1);
+        let oLineNew = {
+            sE: sTdE,
+            sP: sTdP
+        };
+        vocab.dict[vKeyNew] = oLineNew;
+        vocab.updateMeta(oLineNew, vKeyNew);
+        this.doAfterDataChange();
+        trParent.remove();
+        this.cleanup();
+    },
+    cleanup: function() {
+        this.isEditMode = false;
+    },
+    doAfterDataChange: function() {
+        vocab.save_debounced();
+        vocab.initList();
+        vocab.refreshVocabTable();
+    },
+    addNew: function() {
+        //const tbody = document.querySelector("#myTable tbody");
+        //if (this.isEditMode) {
+        //    return;
+        //}
+        let tableVocabBody = document.querySelector("table#vocab tbody");
+        let uiNewRow = tableVocabBody.querySelector("tr#tr0");
+        if (uiNewRow != null) {
+            return;
+        }
+        const rowHTML = `
+            <tr id="tr0" data-key="null">
+                <td class="context colNarrow">0</td>
+                <td class="context" contenteditable="true" role="sE"></td>
+                <td class="context" contenteditable="true" role="sP"></td>
+                <td class="context colNarrow microMenu">&nbsp;</td>
+                <td class="context colNarrow">&nbsp;</td>
+                <td class="context"><div class="sakhti" style="color: #727272;background-color: #3a4451;">0</div></td>
+            </tr>
+        `;
+        tableVocabBody.insertAdjacentHTML("afterbegin", rowHTML);
+        // 1)  set up the Persian field, including onblur.
+        uiNewTdP = tableVocabBody.querySelector("tr#tr0 td[role=\'sP\']");
+        tdEditor.edit(uiNewTdP);
+        // 2) Switch to the English field. Onblur will also be set to Persian
+        uiNewTdE = tableVocabBody.querySelector("tr#tr0 td[role=\'sE\']");
+        tdEditor.edit(uiNewTdE);
     }
 }
 
