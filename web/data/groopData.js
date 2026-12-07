@@ -14,6 +14,7 @@ const groopData = [
     {iId: 13, sLabel: "StarWars"},
     {iId: 10, sLabel: "Liste Hadaf"},
     {iId: 14, sLabel: "Texting / Daadan"},
+    {iId: 15, sLabel: "House + Home"},
 ];
 const groopClassData = [
     {iId: 0, sLabel: "None", sIcon: "icnNone.svg"},
