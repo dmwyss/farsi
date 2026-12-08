@@ -1,5 +1,5 @@
 /*
-    const groopData = [
+    const aoGroopData = [
         {iId: 1, sLabel: "Focus"},
         {iId: 3, sLabel: "Barfi"},
         {iId: 2, sLabel: "Dars 01"},

@@ -77,7 +77,7 @@ const vocab = {
         }
     },
     init: function() {
-        this.aoGroops = groopData;
+        this.aoGroops = aoGroopData;
         this.dictGroops = {};
         for (let ixG = 0; ixG < this.aoGroops.length; ixG++) {
             this.dictGroops[this.aoGroops[ixG].iId] = this.aoGroops[ixG];
@@ -801,8 +801,8 @@ function keyToDistance(sEventKey) {
 const charTamer = {
     data: [
         /* naughty, nice */
-        ["\"",  "^"],
-        ["\'",  "~"],
+        ["\"",  "''"],
+        //["\'",  "~"],
     ],
     dataNiceOnly: [
         /* naughty, nice */
@@ -1170,7 +1170,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sakhtBase.init();
     vocab.init();
     topPeepMessage.init();
-    menuMaker.renderMenu('menuContainer', groopData).setValue(vocab.userSettings.iIdStarCurr);
+    menuMaker.renderMenu('menuContainer', aoGroopData).setValue(vocab.userSettings.iIdStarCurr);
     studyTimer.init();
     microMenuManager.init(oMicroMenuData); // Initialize tiny menus for each row.
 });

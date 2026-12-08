@@ -1,4 +1,4 @@
-const groopData = [
+const aoGroopData = [
     {iId:  0, sLabel: "Flagged"},
     {iId:  1, sLabel: "Focus"},
     {iId:  3, sLabel: "Barfi"},
@@ -17,7 +17,7 @@ const groopData = [
     {iId: 15, sLabel: "House + Home"},
     {iId: 16, sLabel: "Kootaah"},
 ];
-const groopClassData = [
+const aoGroopClassData = [
     {iId: 0, sLabel: "None", sIcon: "icnNone.svg"},
     {iId: 1, sLabel: "Flagged", sIcon: "icnFocus.svg"},
     {iId: 2, sLabel: "Flagged", sIcon: "icnFlag.svg"},

@@ -18,7 +18,7 @@
 <script>
 let sVolatileOutNew = "";
 const urlParams = new URLSearchParams(window.location.search);
-let asPages = ["data/oSakhti", "data/groopData", "data/oVocab", "data/studyTimerData", "data/oBulkImport"];
+let asPages = ["data/oSakhti", "data/aoGroopData", "data/oVocab", "data/studyTimerData", "data/oBulkImport"];
 for (let ix = 0; ix < asPages.length; ix++) {
     sVolatileOutNew += "<" + "script type=\'text/javascript\' src=\'" + asPages[ix] + ".js?refresh=";
     sVolatileOutNew += (Math.round(Math.random() * 10000)) + "\'>" + "<" + "/" + "script>\n";
