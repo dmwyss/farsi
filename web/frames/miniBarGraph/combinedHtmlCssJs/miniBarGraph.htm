@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Dynamic Duration Bar Graph</title>
+<script type="text/javascript" src="../../data/studyTimerData.js"></script>
+<style>
+    body {
+        background: #252d36;
+        color: #eee;
+        font-family: system-ui, sans-serif;
+        padding: 20px;
+    }
+    #chart-container {
+        display: inline-block;
+        background: #1D2127;
+        XXXborder: 1px solid #333;
+    }
+</style>
+</head>
+<body>
+
+<div id="chart-container"></div>
+
+<script>
+// Configurable outer dimensions
+let iOuterWidth = 800;
+let iOuterHeight = 50;
+const iOneHour = 3600;
+const iDaysToShow = 30;
+
+/*
+const data = {
+    "325": { "sDate": "2026-11-20", "iDuration": 1530 },
+    "326": { "sDate": "2026-11-21", "iDuration": 1822 },
+    "327": { "sDate": "2026-11-22", "iDuration": 0 },
+    "332": { "sDate": "2026-11-28", "iDuration": 0 },
+    "333": { "sDate": "2026-11-29", "iDuration": 31 }
+};
+*/
+
+
+// Helper: Parse 4-digit hex (#RGBA) into [r, g, b, a]
+function parseHex4(hex) {
+    const clean = hex.replace('#', '');
+    return [
+        parseInt(clean[0] + clean[0], 16),
+        parseInt(clean[1] + clean[1], 16),
+        parseInt(clean[2] + clean[2], 16),
+        parseInt(clean[3] + clean[3], 16) / 255
+    ];
+}
+
+// Helper: Linearly interpolate between low (#0bdf) and high (#F08f)
+function getInterpolatedColor(ratio) {
+    const low = parseHex4('#345');   // [0, 187, 221, 1]
+    const high = parseHex4('#0bd');  // [255, 0, 136, 1]
+
+    const r = Math.round(low[0] + (high[0] - low[0]) * ratio);
+    const g = Math.round(low[1] + (high[1] - low[1]) * ratio);
+    const b = Math.round(low[2] + (high[2] - low[2]) * ratio);
+    //const a = (low[3] + (high[3] - low[3]) * ratio).toFixed(2);
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
+function renderBarGraph(width, height, dataset) {
+    const container = document.getElementById('chart-container');
+    const entries = Object.entries(dataset);
+    let maxDuration = Math.max(...entries.map(([, item]) => item.iDuration));
+    maxDuration = Math.min(maxDuration, iOneHour);
+
+    const svgNS = "http://www.w3.org/2000/svg"; //////http://w3.org";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", width);
+    svg.setAttribute("height", height);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.style.display = "block";
+
+    // 1. Draw horizontal #222 lines at every 900 interval of iDuration
+    const interval = 900;
+    for (let val = interval; val < maxDuration; val += interval) {
+        const yPos = Math.round(height - (val / maxDuration) * height);
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", 0);
+        line.setAttribute("y1", yPos);
+        line.setAttribute("x2", width);
+        line.setAttribute("y2", yPos);
+        line.setAttribute("stroke", "#2349");
+        line.setAttribute("stroke-width", "1");
+        svg.appendChild(line);
+    }
+
+    // 2. Draw bars relative to maxDuration
+    const barGap = 4;
+    const totalGaps = barGap * (entries.length + 1);
+    const barWidth = Math.round(Math.max(1, (width - totalGaps) / entries.length));
+
+    entries.forEach(([id, item], index) => {
+        const ratio = item.iDuration / maxDuration;
+        const barHeight = Math.ceil(ratio * height);
+        const x = Math.round(barGap + index * (barWidth + barGap));
+        const y = Math.round(height - barHeight);
+
+        const rect = document.createElementNS(svgNS, "rect");
+        rect.setAttribute("x", x);
+        rect.setAttribute("y", y);
+        rect.setAttribute("width", barWidth);
+        rect.setAttribute("height", barHeight);
+        rect.setAttribute("fill", getInterpolatedColor(ratio));
+
+        // Native hover tooltip
+        const title = document.createElementNS(svgNS, "title");
+        title.textContent = `ID: ${id} | Date: ${item.sDate} | Duration: ${item.iDuration}`;
+        rect.appendChild(title);
+
+        svg.appendChild(rect);
+    });
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+}
+
+// Initial Render
+renderBarGraph(iOuterWidth, iOuterHeight, studyTimerData);
+</script>
+</body>
+</html>

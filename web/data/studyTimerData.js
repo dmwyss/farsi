@@ -105,6 +105,22 @@ const studyTimerData = {
  },
  "343": {
   "sDate": "2026-12-09",
-  "iDuration": 276
+  "iDuration": 509
+ },
+ "344": {
+  "sDate": "2026-12-10",
+  "iDuration": 5348
+ },
+ "345": {
+  "sDate": "2026-12-11",
+  "iDuration": 5691
+ },
+ "346": {
+  "sDate": "2026-12-12",
+  "iDuration": 532
+ },
+ "349": {
+  "sDate": "2026-12-15",
+  "iDuration": 551
  }
 };

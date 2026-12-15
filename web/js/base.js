@@ -94,6 +94,7 @@ const vocab = {
         bulkImport.init();
         if (bulkImport.isImportRunAndDataMigrated) {
             this.save_debounced();
+            sakhtBase.save_debounced();
             bulkImport.resetImport();
         }
         this.initList();
@@ -101,6 +102,19 @@ const vocab = {
         this.renderVocabTable();
         this.sortAndRenderTable(this.userSettings.lastSort);
         sakhtBase.collectGarbage();
+        // remove testing only bulkImport.asBulkImportNewlyImported = [100]
+        setTimeout(
+            function() {
+                if (bulkImport.asBulkImportNewlyImported.length > 0) {
+                    for (let ixN = 0; ixN < bulkImport.asBulkImportNewlyImported.length; ixN++) {
+                        let iId = bulkImport.asBulkImportNewlyImported[ixN];
+                        let trN = document.querySelector("[data-key=\"" + iId + "\"]");
+                        trN.querySelector(".sakhti").style.backgroundColor = "#F50";
+                    }
+                }
+
+            },
+         500)
     },
     migrate_one_time: function(oIn) {
         let oCopy = JSON.parse(JSON.stringify(oIn));
@@ -808,6 +822,7 @@ const charTamer = {
         /* naughty, nice */
         ["â",  "aa"],
         ["ā",  "aa"],
+        ["•",  ""],
     ],
     toNice: function(sIn, isNice=true) {
         for (const [findText, replaceText] of this.data) {
@@ -822,7 +837,7 @@ const charTamer = {
                 sIn = sIn.replaceAll(findText, replaceText);
             }
         }
-        return sIn;
+        return sIn.trim();
     },
     toNaughty: function(sIn) {
         return this.toNice(sIn, false);
@@ -962,12 +977,14 @@ const modalVerb = {
 }
 const bulkImport = {
     isImportRunAndDataMigrated: false,
+    asBulkImportNewlyImported: [],
     init: function() {
         if (oBulkImport.trim() === "") {
             return this;
         }
         oBulkImport = charTamer.toNice(oBulkImport);
         let asLinesAll = oBulkImport.split("\n");
+        iBulkImportDefaultSakhti = Math.abs(iBulkImportDefaultSakhti) * -1;
         for (let ix = 0; ix < asLinesAll.length; ix++) {
             let sLine = asLinesAll[ix].trim();
             if (sLine.length === 0) {
@@ -991,17 +1008,24 @@ const bulkImport = {
             }
             vocab.iMaxIdFound++;
             let iNewId = vocab.iMaxIdFound;
+            if (!sakhtBase.dataOo.hasOwnProperty("" + iNewId)) {
+                sakhtBase.dataOo["" + iNewId] = {sakhti: iBulkImportDefaultSakhti};
+            }
             vocab.updateMeta(oNew, iNewId);
+            //oNew.meta;
             vocab.dict[iNewId] = oNew;
+debugger;
             this.isImportRunAndDataMigrated = true;
+            this.asBulkImportNewlyImported.push(iNewId);
         }
         return this;
     },
     resetImport: function() {
         let sFileName = "data/oBulkImport.js";
-        let sBody = "let oBulkImport = `\n\n\n`;";
+        let sBody = "let iBulkImportDefaultSakhti = " + iBulkImportDefaultSakhti + ";\nlet oBulkImport = `\n\n\n`;";
         pywriter.save("farsiVocab", sFileName, sBody, this.saveCallbackMethod());
         this.isImportRunAndDataMigrated = false;
+        this.asBulkImportNewlyImported = [];
     },
     saveCallbackMethod: function(){}
 }
@@ -1083,7 +1107,6 @@ const tdEditor = {
         // Rows are added atomically with {id, sE, sP}.
         // If the row is not wanted, the row is simply removed. The data
         // has not been touched at this point.
-debugger;
         if (this.isUserJustPressedCancel) {
             alert("not saved.");
             trParent.remove();

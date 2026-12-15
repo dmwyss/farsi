@@ -68,11 +68,12 @@ const microMenuManager = {
         let sContextText = elContext.sP;
         let sContextTextQS = this.stripForQueryString(sContextText);
         // This makes error message appear: udm=50&
+        let sAlwaysInformal = "+Always+give+farsi+translations+in+informal+lowercase+finglish+as+if+I+was+speaking+to+my+girlfriend.+Give+me+literal+word+for+word+english+translations+in+lower+case."
         if (id === "researchLiteral") {
-            let sUrl = "https://www.google.com/search?q=farsi+(persian)+literal+translation+of+%22" + sContextTextQS + "%22";
+            let sUrl = "https://www.google.com/search?q=farsi+(persian)+literal+translation+of+%22" + sContextTextQS + "%22" + sAlwaysInformal;
             window.open(sUrl, '_berim', 'noopener,noreferrer');
         } else if (id === "researchInformal") {
-            let sUrl = "https://www.google.com/search?q=is+this+grammatically+correct+natural+sounding+informal+farsi+%22" + sContextTextQS + "%22";
+            let sUrl = "https://www.google.com/search?q=is+this+grammatically+correct+natural+sounding+informal+farsi+%22." + sContextTextQS + "%22" + sAlwaysInformal;
             window.open(sUrl, '_berim', 'noopener,noreferrer');
         } else if (id === "flag") {
             console.log("flag: " + microMenuManager.sTrFocusDataKey);
