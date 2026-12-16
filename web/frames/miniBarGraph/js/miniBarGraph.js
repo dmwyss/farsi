@@ -83,8 +83,6 @@ const miniBar = {
             rect.setAttribute("y", y);
             rect.setAttribute("width", barWidth);
             rect.setAttribute("height", barHeight);
-            // rect.setAttribute("fill", getInterpolatedColor(ratio));
-            // rect.setAttribute("fill", "#19809a");
 
             // Native hover tooltip
             if (this.oConfig.isToolTip) {
