@@ -45,19 +45,16 @@ function selectQuoteContent(myField) {
     )
 }
 window.addEventListener('keydown', function(event) {
-    console.log(event.key);
+    console.log("g_sSearchLast :: " + g_sSearchLast);
     // recently removed because messes up normal google search: let ata = document.querySelectorAll("textarea");
-    let ata = document.querySelectorAll("textarea[autocomplete=off]");
-    let myField = ata[ata.length - 1];
+    // let ata = document.querySelectorAll("textarea[autocomplete=off]");
+    let myField = getMyField();
     if (myField === document.activeElement) {
         isArrow = false;
         sQueryText = "";
         if (event.key === 'ArrowUp') {
             if (!g_isMuted) {
                 g_ixCursor--;
-            }
-            if ((g_ixCursor < 0) && (g_asSearches.length === 0)) {
-                g_ixCursor = 0;
             }
             isArrow = true;
         } else if (event.key === 'ArrowDown') {
@@ -103,23 +100,21 @@ window.addEventListener('keydown', function(event) {
             }
             myField.value = sQueryText;
             selectQuoteContent(myField);
-        } else if (/^[a-zA-Z0-9]$/.test(event.key)) {
-            console.log("alpha " + event.key);
-            flashField();
+        } else if (/^[a-zA-Z0-9 ]$/.test(event.key)) {
+        	if (g_isMuted) {
+        		return;
+        	}
+            mute(true);
         } else {
-            if (false) {
-                setTimeout(
-                    function() { g_sSearchLast = myField.value; },
-                    100
-                )
-            }
+            setTimeout(
+                function() { g_sSearchLast = myField.value; },
+                100
+            )
         }
     } else if (event.key === 'Escape') {
         event.preventDefault();
         event.stopPropagation();
         toggleMute();
-        myField.focus();
-        myField.select();
     } else {
         // Check if the pressed key is the slash key
         if (event.key === '/') {
@@ -132,9 +127,8 @@ window.addEventListener('keydown', function(event) {
     }
     if (event.key === 'Enter') {
         // If a search is run, reset the index to first.
-        console.log("ENTER KEY PRESSED ##############");
-        console.log("g_ixCursor" + g_ixCursor + "");
-        console.log("g_sSearchLast :: \"" + g_sSearchLast + "\"");
+        console.log("" + g_ixCursor + "");
+        g_sSearchLast = myField.value;
         g_asSearches.push(g_sSearchLast);
         g_ixCursor = 0;
         mute(false);
@@ -146,21 +140,15 @@ function toggleMute() {
 function mute(isMute=true) {
     g_isMuted = isMute;
     document.title = g_isMuted ? "#MUTED#" : "berim!";
-    console.log("mute swwitched");
+	let myField = getMyField();
+	if (g_isMuted) {
+		return;
+	}
 }
-let __uiFlashField__ = null;
-function flashField() {
-    if (__uiFlashField__ === null) {
-        __uiFlashField__ = document.querySelector("[data-active]").querySelector("[role='presentation']")
-    }
-    __uiFlashField__.style.backgroundColor = "#4565";
-    setTimeout(
-        () => {
-            __uiFlashField__.style.backgroundColor = "transparent";
-            mute();
-        },
-        400
-    );
+function getMyField() {
+    let ata = document.querySelectorAll("textarea[autocomplete=off]");
+    let myField = ata[ata.length - 1];
+	return myField;
 }
 document.title = "berim!";
 console.log("User_JS_CSS :: user script loaded. V0.1");

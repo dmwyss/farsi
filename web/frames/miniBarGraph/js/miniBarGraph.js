@@ -2,13 +2,14 @@
 const miniBar = {
     // Configurable outer dimensions
     oConfig: {
-        iOuterWidth: 450,
-        iOuterHeight:  40,
-        iOneHour: 3600,
-        iDaysToShow: 30, // Not implemented yet.
-        iHorizBarInterval: 900,
-        iPadding: 5,
-        iBarGap: 3
+        iOuterWidth: 450,       // Drawing W.
+        iOuterHeight:  40,      // Drawing H.
+        iOneHour: 3600,         // Const. Secs in an hour.
+        iDaysToShow: 60,        // Forced nr of bars.
+        iHorizBarInterval: 900, // Gap in mins between horz lines.
+        iPadding: 5,            // Space between outside and graph.
+        iBarGap: 3,             // Space between each bar.
+        isToolTip: false        // Show hover info.
     },
     oData: null,
     init: function(sWrapperElementId) {
@@ -67,6 +68,11 @@ const miniBar = {
         const barWidth = this.round2(Math.max(1, (this.oConfig.iOuterWidth - totalGaps - (2 * this.oConfig.iPadding)) / avEntries.length));
 
         avEntries.forEach(([id, item], index) => {
+            if (item.iDuration === 0) {
+                // Don't render a box with a height of 0.
+                // This will trigger a gap - which is expected.
+                return;
+            }
             const ratio = (item.iDuration / maxDuration);
             const barHeight = Math.min(Math.ceil(ratio * (iInnerMaxHeight)), iInnerMaxHeight);
             const x = this.round2((index * (barWidth + barGap)) + this.oConfig.iPadding);
@@ -81,9 +87,11 @@ const miniBar = {
             // rect.setAttribute("fill", "#19809a");
 
             // Native hover tooltip
-            const title = document.createElementNS(svgNS, "title");
-            title.textContent = `ID: ${id} | Date: ${item.sDate} | Duration: ${item.iDuration}`;
-            rect.appendChild(title);
+            if (this.oConfig.isToolTip) {
+                const title = document.createElementNS(svgNS, "title");
+                title.textContent = `ID: ${id} | Date: ${item.sDate} | Duration: ${item.iDuration}`;
+                rect.appendChild(title);
+            }
 
             gBars.appendChild(rect);
         });
@@ -120,7 +128,7 @@ const miniBar = {
             iPrevKey = iKey;
             this.oData[vKey] = oDataCopy[vKey];
         }
-        this.oData = this.normalizeObjectCount(this.oData, 45);
+        this.oData = this.normalizeObjectCount(this.oData, this.oConfig.iDaysToShow);
     },
     normalizeObjectCount: function(obj, targetCount) {
         const entries = Object.entries(obj);
@@ -142,7 +150,7 @@ const miniBar = {
             }
             return Object.fromEntries([...fakeEntries, ...entries]);
         }
-        // 3. Exact match: return a shallow copy
-        return { ...obj };
+        // 3. Exact match: return original object.
+        return obj;
     }
 }
