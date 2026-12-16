@@ -315,7 +315,11 @@ div#studyTimerElapsedDisplay {
 div#studyTimerElapsedDisplay.active {
     color: #CCC;
 }
-
+div#miniBarGraphContainer {
+    height: fit-content;
+    width: fit-content;
+    padding: 0;
+}
 
 /* microMenu ********************** */
 .microMenu {

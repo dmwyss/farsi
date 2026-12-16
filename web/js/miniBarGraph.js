@@ -1,13 +1,14 @@
 
-const miniBar = {
+const miniBarGraph = {
     // Configurable outer dimensions
     oConfig: {
-        iOuterWidth: 450,       // Drawing W.
-        iOuterHeight:  40,      // Drawing H.
+        iOuterWidth: 250,       // Drawing W.
+        iOuterHeight:  32,      // Drawing H.
         iOneHour: 3600,         // Const. Secs in an hour.
-        iDaysToShow: 60,        // Forced nr of bars.
+        iDaysToShow: 30,        // Forced nr of bars.
         iHorizBarInterval: 900, // Gap in mins between horz lines.
-        iPadding: 5,            // Space between outside and graph.
+        iPaddingX: 5,            // Space between outside and graph.
+        iPaddingY: 3,            // Space between outside and graph.
         iBarGap: 3,             // Space between each bar.
         isToolTip: false        // Show hover info.
     },
@@ -43,14 +44,14 @@ const miniBar = {
         svgDomObj.appendChild(gLines);
 
         // 1. Draw horizontal bg lines at every N interval of iDuration
-        let iInnerMaxHeight = this.oConfig.iOuterHeight - (this.oConfig.iPadding * 2);
+        let iInnerMaxHeight = this.oConfig.iOuterHeight - (this.oConfig.iPaddingY * 2);
         for (let val = 0; val <= maxDuration; val += this.oConfig.iHorizBarInterval) {
             const yPos = this.round2(iInnerMaxHeight - ((val / maxDuration) * iInnerMaxHeight));
             const line = document.createElementNS(svgNS, "line");
-            line.setAttribute("x1", this.oConfig.iPadding);
-            line.setAttribute("y1", yPos + this.oConfig.iPadding);
-            line.setAttribute("x2", this.oConfig.iOuterWidth - this.oConfig.iPadding);
-            line.setAttribute("y2", yPos + this.oConfig.iPadding);
+            line.setAttribute("x1", this.oConfig.iPaddingX);
+            line.setAttribute("y1", yPos + this.oConfig.iPaddingY);
+            line.setAttribute("x2", this.oConfig.iOuterWidth - this.oConfig.iPaddingX);
+            line.setAttribute("y2", yPos + this.oConfig.iPaddingY);
             //line.setAttribute("stroke", "#2349");
             //line.setAttribute("stroke-width", "1");
             gLines.appendChild(line);
@@ -59,13 +60,13 @@ const miniBar = {
         // Group to hold all bg lines.
         const gBars = document.createElementNS(svgNS, "g");
         gBars.id = "bgBars";
-        gBars.setAttribute("fill", "#19809a");
+        gBars.setAttribute("fill", "#888");
         svgDomObj.appendChild(gBars);
 
         // 2. Draw bars relative to maxDuration
         const barGap = this.oConfig.iBarGap;
         const totalGaps = barGap * (avEntries.length - 1);
-        const barWidth = this.round2(Math.max(1, (this.oConfig.iOuterWidth - totalGaps - (2 * this.oConfig.iPadding)) / avEntries.length));
+        const barWidth = this.round2(Math.max(1, (this.oConfig.iOuterWidth - totalGaps - (2 * this.oConfig.iPaddingX)) / avEntries.length));
 
         avEntries.forEach(([id, item], index) => {
             if (item.iDuration === 0) {
@@ -75,8 +76,8 @@ const miniBar = {
             }
             const ratio = (item.iDuration / maxDuration);
             const barHeight = Math.min(Math.ceil(ratio * (iInnerMaxHeight)), iInnerMaxHeight);
-            const x = this.round2((index * (barWidth + barGap)) + this.oConfig.iPadding);
-            const y = Math.round(iInnerMaxHeight - barHeight + (this.oConfig.iPadding * 1));
+            const x = this.round2((index * (barWidth + barGap)) + this.oConfig.iPaddingX);
+            const y = Math.round(iInnerMaxHeight - barHeight + (this.oConfig.iPaddingY * 1));
 
             const rect = document.createElementNS(svgNS, "rect");
             rect.setAttribute("x", x);
@@ -96,9 +97,11 @@ const miniBar = {
 
         container.innerHTML = "";
         container.appendChild(svgDomObj);
+        /* Use this to serialize the graph to a string.
         const serializer = new XMLSerializer();
         let sSvg = serializer.serializeToString(svgDomObj);
         sSvg = sSvg.replaceAll("><", ">\n<");
+        */
     },
     parseData: function() {
         // Fill empty days.

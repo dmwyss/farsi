@@ -423,6 +423,7 @@ const vocab = {
             sOnClick: "vocab.setTestMode(this);"
         };
         let sButtons = ""
+            + "<div id=\"miniBarGraphContainer\" class=\"buttonRibbonElement\"></div>"
             + this.getAddNewHtml()
             + this.getModalVerbToBeHtml()
             + this.getStudyTimerDisplayHtml()
@@ -432,7 +433,7 @@ const vocab = {
             + this.getRefreshAllHtml()
             ;
         this.uiButtonRibbon.innerHTML = sButtons;
-
+        miniBarGraph.init("miniBarGraphContainer").render();
     },
     getRefreshAllHtml: function () {
         let sOut = "<div id=\"refreshAllWrapper\" class=\"buttonRibbonElement\" onclick=\"vocab.refreshVocabTable();\">";
